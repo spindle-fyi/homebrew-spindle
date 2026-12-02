@@ -1,7 +1,7 @@
 # Spindle's Homebrew formula. The engine is a native binary
 # (libexec/engine), so no Python and no uv are needed.
 class Spindle < Formula
-  desc "Search everything on your Mac, from you and your AI apps"
+  desc "Search everything on your Mac, for you and your AI apps"
   homepage "https://spindle.fyi"
   url "https://downloads.spindle.fyi/a9c4d29a6abd3c7d0afe185aaa4b02d6/spindle-0.2.0.tar.gz"
   version "0.2.0"

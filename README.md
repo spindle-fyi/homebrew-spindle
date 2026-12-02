@@ -1,7 +1,7 @@
 # homebrew-spindle
 
 The Homebrew tap for [Spindle](https://spindle.fyi): search everything on
-your Mac, from you and your AI apps.
+your Mac, for you and your AI apps.
 
 In short:
 
