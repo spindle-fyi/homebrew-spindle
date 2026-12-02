@@ -3,10 +3,10 @@
 class Spindle < Formula
   desc "Search everything on your Mac, for you and your AI apps"
   homepage "https://spindle.fyi"
-  url "https://downloads.spindle.fyi/a9c4d29a6abd3c7d0afe185aaa4b02d6/spindle-0.2.0.tar.gz"
+  url "https://downloads.spindle.fyi/103207472025ccc21d73fe7768e2457a/spindle-0.2.0.tar.gz"
   version "0.2.0"
-  sha256 "8fe0b4fd515f40bf8ce913e71e5a08a98ee3d827fb789b383baea5de90be2d45"
-  revision 2
+  sha256 "49ab79ebb8378a0f8e1515b35cdcc73d8c1f8adbfdb91299f137a477e4b264d0"
+  revision 3
 
   depends_on :macos
   depends_on arch: :arm64 # the engine is built for one architecture
@@ -19,7 +19,7 @@ class Spindle < Formula
     libexec.install "engine", "Spindle.app", "Spindle Search.app", "extension"
     runtime = File.read("spindle-runtime")
       .gsub("@LIBEXEC@", "\"#{opt_libexec}\"")
-      .gsub("@BUILD@", "0.2.0-7f6791f8cb")
+      .gsub("@BUILD@", "0.2.0-6f6d7d3de3")
     (libexec/"spindle-runtime").write runtime
     chmod 0755, libexec/"spindle-runtime"
     bin.install_symlink libexec/"spindle-runtime" => "spindle"
@@ -39,6 +39,10 @@ class Spindle < Formula
 
   def caveats
     <<~EOS
+      First, `which spindle` should print #{HOMEBREW_PREFIX}/bin/spindle. If it
+      prints another (an older Spindle), remove that one (for ~/.local/bin/spindle,
+      from uv: uv tool uninstall spindle) and open a new terminal window.
+
       Set up the Spindle app (once): it starts now and at each login,
       readies the Spindle extension's files for Chrome, and downloads the
       search models:

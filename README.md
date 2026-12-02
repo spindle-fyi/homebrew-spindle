@@ -44,7 +44,13 @@ You need a Mac with Apple silicon and macOS 15 or later, and
    you trust this tap, and a plain `brew install spindle` is refused until
    then. Later, `brew upgrade spindle` is enough.
 
-2. Set it up, once:
+2. Check that `which spindle` prints Homebrew's
+   (`/opt/homebrew/bin/spindle`). If it prints another, an older Spindle
+   comes first on your PATH: remove it (if it's under `~/.local/bin`, from
+   `uv tool`: `uv tool uninstall spindle`) and open a new terminal window.
+   (`spindle install` and `spindle restart` warn about this too.)
+
+3. Set it up, once:
 
    ```sh
    spindle install
@@ -55,7 +61,7 @@ You need a Mac with Apple silicon and macOS 15 or later, and
    150 MB, once). macOS may say a background item was added: that's
    Spindle starting at login. You can turn that off on the ⋯ menu.
 
-3. Open it and choose what to search:
+4. Open it and choose what to search:
 
    ```sh
    spindle ui
