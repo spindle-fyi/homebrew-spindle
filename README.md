@@ -30,7 +30,7 @@ This is a beta: things will break, and your reports are what it's for.
 
 ## Install
 
-You need a Mac with Apple silicon and macOS 15 or later, and
+You need a Mac with Apple silicon and macOS 14 (Sonoma) or later, and
 [Homebrew](https://brew.sh). More about Spindle: https://spindle.fyi.
 
 1. Add the tap and install the Spindle app:
@@ -83,8 +83,9 @@ follow from that.
 **If macOS won't open Spindle Search** ("can't be opened because Apple
 cannot check it for malicious software"): open System Settings → Privacy
 & Security, scroll to Security, and press **Open Anyway** beside Spindle
-Search. You do this once per install. (On macOS 15 and later,
-Control-click → Open no longer skips this check.)
+Search. You do this once per install. (On macOS 14, Control-click →
+Open on Spindle Search works too; from macOS 15 it no longer skips this
+check.)
 
 **Full Disk Access.** Safari, Notes, Messages, Mail and Podcasts keep
 their data where only apps with Full Disk Access can read it. To search
