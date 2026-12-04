@@ -3,13 +3,13 @@
 The Homebrew tap for [Spindle](https://spindle.fyi): search everything on
 your Mac, for you and your AI apps.
 
-In short:
+In short (`spindle install` puts Spindle in your Applications folder and
+opens it):
 
 ```sh
 brew tap spindle-fyi/spindle
 brew install spindle-fyi/spindle/spindle
 spindle install
-spindle ui
 ```
 
 Spindle searches everything on your Mac (your notes, browser history,
@@ -56,35 +56,28 @@ You need a Mac with Apple silicon and macOS 14 (Sonoma) or later, and
    spindle install
    ```
 
-   This starts the Spindle app now and at each login, readies the Spindle
-   extension's files for Chrome, and downloads the search models (about
-   150 MB, once). macOS may say a background item was added: that's
+   This puts **Spindle** in your Applications folder and opens its
+   window, starts the Spindle app now and at each login, readies the
+   Spindle extension's files for Chrome, and downloads the search models
+   (about 150 MB, once). macOS may say a background item was added: that's
    Spindle starting at login. You can turn that off on the ⋯ menu.
 
-4. Open it and choose what to search:
-
-   ```sh
-   spindle ui
-   ```
-
-   Or use its own window, with a menu-bar item (Control-Option-Space opens
-   search from anywhere):
-
-   ```sh
-   cp -R "$(brew --prefix spindle)/libexec/Spindle Search.app" ~/Applications/
-   open ~/Applications/"Spindle Search.app"
-   ```
+4. Choose what to search, in Spindle's window. Later, open it like any
+   app (Launchpad, Spotlight, the Applications folder), from its menu-bar
+   item, or with Control-Option-Space from anywhere. Closing the window
+   or quitting it doesn't stop Spindle from keeping your search up to
+   date. (Prefer a browser tab? `spindle ui` signs one in.)
 
 ## First run: macOS permissions
 
 Beta builds aren't signed with an Apple Developer ID yet. Two things
 follow from that.
 
-**If macOS won't open Spindle Search** ("can't be opened because Apple
+**If macOS won't open Spindle** ("can't be opened because Apple
 cannot check it for malicious software"): open System Settings → Privacy
-& Security, scroll to Security, and press **Open Anyway** beside Spindle
-Search. You do this once per install. (On macOS 14, Control-click →
-Open on Spindle Search works too; from macOS 15 it no longer skips this
+& Security, scroll to Security, and press **Open Anyway** beside
+Spindle. You do this once per install. (On macOS 14, Control-click →
+Open on Spindle works too; from macOS 15 it no longer skips this
 check.)
 
 **Full Disk Access.** Safari, Notes, Messages, Mail and Podcasts keep
@@ -94,14 +87,18 @@ them:
 1. In the Spindle app, open Sources; the button there opens the right
    setting (System Settings → Privacy & Security → Full Disk Access).
 2. Turn on **Spindle** in that list. If it isn't listed, press + and
-   choose `Spindle.app` from `$(brew --prefix spindle)/libexec` (in the
-   file picker, Cmd+Shift+G and paste the folder's path, which
-   `echo "$(brew --prefix spindle)/libexec"` prints).
+   choose Spindle from your Applications folder.
 3. Run `spindle restart`, then turn those sources on in Sources.
 
 Until builds are signed, **each update loses this permission**, without
 macOS saying so: after every `brew upgrade spindle`, turn Spindle off and
 on again in Full Disk Access. Signed builds will keep it.
+
+**Updating from a build with "Spindle Search"** (before Spindle became
+one app): the Spindle in Full Disk Access is the old one, and turning it
+off and on doesn't reach the new app. Remove it (select it, press −),
+press +, and choose Spindle from your Applications folder; then
+`spindle restart`.
 
 ## Connecting the Spindle extension (Chrome)
 
@@ -129,16 +126,15 @@ brew update && brew upgrade spindle
 spindle restart
 ```
 
-`spindle restart` also puts the Spindle extension's new files in place
-(it says so when there are any). Then:
+`spindle restart` also updates Spindle in your Applications folder
+(reopening its window if it was open) and puts the Spindle extension's
+new files in place (it says so when there are any). Then:
 
 - press the reload arrow on the Spindle extension's card in
   `chrome://extensions` (Chrome keeps running the old files until you
   do);
 - if you use Full Disk Access, turn Spindle off and on again there (see
-  above), until builds are signed;
-- if Spindle Search is in `~/Applications`, copy the new one over it
-  (the `cp -R` line above) and open it again.
+  above), until builds are signed.
 
 ## Uninstalling
 
@@ -149,8 +145,8 @@ brew uninstall spindle
 brew untap spindle-fyi/spindle
 ```
 
-Then remove the Spindle extension in `chrome://extensions`, and Spindle
-Search from `~/Applications` if you copied it there.
+Then remove the Spindle extension in `chrome://extensions`. (`spindle
+uninstall` removes Spindle from your Applications folder.)
 
 ## Reporting problems
 

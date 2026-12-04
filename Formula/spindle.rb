@@ -3,10 +3,10 @@
 class Spindle < Formula
   desc "Search everything on your Mac, for you and your AI apps"
   homepage "https://spindle.fyi"
-  url "https://downloads.spindle.fyi/054be1b37aa88728b8ce3164f5f2f25b/spindle-0.2.0.tar.gz"
+  url "https://downloads.spindle.fyi/65280771b545ca539456f2e62ab21c2c/spindle-0.2.0.tar.gz"
   version "0.2.0"
-  sha256 "a1b03337ee9e6c4ada9bab427f19b0345bb486f9a6db3fdb15de14c67efd3fbf"
-  revision 5
+  sha256 "cc73b4d3cccedb4b1785375abf956caf59e8988361a81edd5dfae4e7fee64ba5"
+  revision 6
 
   depends_on macos: :sonoma # the oldest macOS it's built and tested for
   depends_on arch: :arm64 # the engine is built for one architecture
@@ -16,10 +16,10 @@ class Spindle < Formula
   skip_clean "libexec/engine"
 
   def install
-    libexec.install "engine", "Spindle.app", "Spindle Search.app", "extension"
+    libexec.install "engine", "Spindle.app", "extension"
     runtime = File.read("spindle-runtime")
       .gsub("@LIBEXEC@", "\"#{opt_libexec}\"")
-      .gsub("@BUILD@", "0.2.0-e82d448eda")
+      .gsub("@BUILD@", "0.2.0-d212dadee2")
     (libexec/"spindle-runtime").write runtime
     chmod 0755, libexec/"spindle-runtime"
     bin.install_symlink libexec/"spindle-runtime" => "spindle"
@@ -43,24 +43,24 @@ class Spindle < Formula
       prints another (an older Spindle), remove that one (for ~/.local/bin/spindle,
       from uv: uv tool uninstall spindle) and open a new terminal window.
 
-      Set up the Spindle app (once): it starts now and at each login,
-      readies the Spindle extension's files for Chrome, and downloads the
-      search models:
+      Set up the Spindle app (once): it puts Spindle in your Applications
+      folder and opens it, starts it now and at each login, readies the
+      Spindle extension's files for Chrome, and downloads the search models:
         spindle install
-      Then open it in your browser and choose what to search:
-        spindle ui
-      Or in its own window, with a menu-bar item (Control-Option-Space searches):
-        cp -R "#{opt_libexec}/Spindle Search.app" ~/Applications/
+      Then choose what to search in Spindle's window. Control-Option-Space
+      searches from anywhere; its menu-bar item opens it too.
 
       Safari, Notes, Messages and Mail need Full Disk Access for "Spindle":
       the Sources screen has a button to that setting.
 
       After brew upgrade spindle, restart the Spindle app to run the new version
-      (this also updates the Spindle extension's files; then reload it in
-      chrome://extensions):
+      (this also updates Spindle in your Applications folder and the Spindle
+      extension's files; then reload it in chrome://extensions):
         spindle restart
       (until releases are signed with a Developer ID, turn Full Disk Access
-      for Spindle off and on again after each upgrade.)
+      for Spindle off and on again after each upgrade. Updating from a
+      release with Spindle Search: remove the Spindle listed there, then
+      add the one in your Applications folder.)
 
       To remove it: spindle uninstall (add --data to delete what it indexed),
       then brew uninstall spindle.
