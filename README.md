@@ -8,9 +8,15 @@ opens it):
 
 ```sh
 brew tap spindle-fyi/spindle
+brew trust spindle-fyi/spindle
 brew install spindle-fyi/spindle/spindle
 spindle install
 ```
+
+`brew trust` because Homebrew 6 and later, by default, refuse formulae
+from a tap you haven't trusted: trusting this one keeps `brew upgrade
+spindle` working later (an older Homebrew says `Unknown command: brew
+trust`: skip that line).
 
 Spindle searches everything on your Mac (your notes, browser history,
 AI chats, Messages, Mail, the folders you choose) from one search box, and
@@ -33,16 +39,18 @@ This is a beta: things will break, and your reports are what it's for.
 You need a Mac with Apple silicon and macOS 14 (Sonoma) or later, and
 [Homebrew](https://brew.sh). More about Spindle: https://spindle.fyi.
 
-1. Add the tap and install the Spindle app:
+1. Add the tap, trust it, and install the Spindle app:
 
    ```sh
    brew tap spindle-fyi/spindle
+   brew trust spindle-fyi/spindle
    brew install spindle-fyi/spindle/spindle
    ```
 
-   Install it by its full name the first time: that's how Homebrew learns
-   you trust this tap, and a plain `brew install spindle` is refused until
-   then. Later, `brew upgrade spindle` is enough.
+   Homebrew 6 and later, by default, refuse formulae from a tap you
+   haven't trusted; trusting this one keeps `brew upgrade spindle` working
+   later. (An older Homebrew says `Unknown command: brew trust`: skip that
+   line.)
 
 2. Check that `which spindle` prints Homebrew's
    (`/opt/homebrew/bin/spindle`). If it prints another, an older Spindle
@@ -125,6 +133,10 @@ its ⋯ menu says so (a dot on ⋯ shows there's news). To update:
 brew update && brew upgrade spindle
 spindle restart
 ```
+
+If Homebrew says it's "Refusing to load formula … from untrusted tap",
+run `brew trust spindle-fyi/spindle` first (the ⋯ menu's command
+includes it when it's needed).
 
 `spindle restart` also updates Spindle in your Applications folder
 (reopening its window if it was open) and puts the Spindle extension's
