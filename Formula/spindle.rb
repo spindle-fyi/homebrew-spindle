@@ -3,9 +3,9 @@
 class Spindle < Formula
   desc "Search everything on your Mac, for you and your AI apps"
   homepage "https://spindle.fyi"
-  url "https://downloads.spindle.fyi/a4841113545c45b61ac2a0d6cfa20430/spindle-0.2.1.tar.gz"
-  version "0.2.1"
-  sha256 "96272fd370c5da35163fe7a9d958e104f381f6f61a55b4878d6ca972b18fa3b5"
+  url "https://downloads.spindle.fyi/523c41ed888ffe2428ad34eb163b4c22/spindle-0.2.2.tar.gz"
+  version "0.2.2"
+  sha256 "c0f3e332d6fd1cf4d3785fb950b0a7869660775adbfefdf0b6a03d878c14c694"
 
   depends_on macos: :sonoma # the oldest macOS it's built and tested for
   depends_on arch: :arm64 # the engine is built for one architecture
@@ -18,7 +18,7 @@ class Spindle < Formula
     libexec.install "engine", "Spindle.app", "extension"
     runtime = File.read("spindle-runtime")
       .gsub("@LIBEXEC@", "\"#{opt_libexec}\"")
-      .gsub("@BUILD@", "0.2.1-02a279e8e5")
+      .gsub("@BUILD@", "0.2.2-7203e7e782")
     (libexec/"spindle-runtime").write runtime
     chmod 0755, libexec/"spindle-runtime"
     bin.install_symlink libexec/"spindle-runtime" => "spindle"
@@ -49,7 +49,7 @@ class Spindle < Formula
       Then choose what to search in Spindle's window. Control-Option-Space
       searches from anywhere; its menu-bar item opens it too.
 
-      Safari, Notes, Messages and Mail need Full Disk Access for "Spindle":
+      Notes, Messages, Mail, Safari and Podcasts need Full Disk Access for "Spindle":
       the Sources screen has a button to that setting.
 
       After brew upgrade spindle, restart the Spindle app to run the new version
