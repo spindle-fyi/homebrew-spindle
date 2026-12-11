@@ -78,16 +78,6 @@ You need a Mac with Apple silicon and macOS 14 (Sonoma) or later, and
 
 ## First run: macOS permissions
 
-Beta builds aren't signed with an Apple Developer ID yet. Two things
-follow from that.
-
-**If macOS won't open Spindle** ("can't be opened because Apple
-cannot check it for malicious software"): open System Settings → Privacy
-& Security, scroll to Security, and press **Open Anyway** beside
-Spindle. You do this once per install. (On macOS 14, Control-click →
-Open on Spindle works too; from macOS 15 it no longer skips this
-check.)
-
 **Full Disk Access.** Safari, Notes, Messages, Mail and Podcasts keep
 their data where only apps with Full Disk Access can read it. To search
 them:
@@ -95,12 +85,14 @@ them:
 1. In the Spindle app, open Sources; the button there opens the right
    setting (System Settings → Privacy & Security → Full Disk Access).
 2. Turn on **Spindle** in that list. If it isn't listed, press + and
-   choose Spindle from your Applications folder.
+   choose Spindle from the Applications folder in your home folder (the
+   + dialog opens the Mac's own Applications folder: press Cmd+Shift+G
+   and type `~/Applications`).
 3. Run `spindle restart`, then turn those sources on in Sources.
 
-Until builds are signed, **each update loses this permission**, without
-macOS saying so: after every `brew upgrade spindle`, turn Spindle off and
-on again in Full Disk Access. Signed builds will keep it.
+**Updating from an unsigned build** (before 0.2.3_1): the first signed
+build is new to macOS, so turn Spindle off and on again in Full Disk
+Access once, then `spindle restart`. Later updates keep the permission.
 
 **Updating from a build with "Spindle Search"** (before Spindle became
 one app): the Spindle in Full Disk Access is the old one, and turning it
@@ -145,8 +137,9 @@ new files in place (it says so when there are any). Then:
 - press the reload arrow on the Spindle extension's card in
   `chrome://extensions` (Chrome keeps running the old files until you
   do);
-- if you use Full Disk Access, turn Spindle off and on again there (see
-  above), until builds are signed.
+- the first time you update from an unsigned build (before 0.2.3_1), if
+  you use Full Disk Access, turn Spindle off and on again there (see
+  above).
 
 ## Uninstalling
 
