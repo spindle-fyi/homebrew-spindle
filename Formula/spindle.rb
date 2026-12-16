@@ -4,10 +4,9 @@
 class Spindle < Formula
   desc "Search everything on your Mac, for you and your AI apps"
   homepage "https://spindle.fyi"
-  url "https://downloads.spindle.fyi/22fc7962fada78831506ada11a935acf/spindle-0.2.3.tar.gz"
-  version "0.2.3"
-  sha256 "f92953dab871f34cebad29b1a809d3ffe0bf234645e67e4e3e3afd4eb725b8c7"
-  revision 1
+  url "https://downloads.spindle.fyi/515aff401fb84d53d7be50ac507d56d5/spindle-0.2.4.tar.gz"
+  version "0.2.4"
+  sha256 "692ab14ec91984fdd537dd5c6da0e630a18b82aa1ed5c27663972ba074756904"
 
   depends_on macos: :sonoma # the oldest macOS it's built and tested for
   depends_on arch: :arm64 # the engine is built for one architecture
@@ -19,7 +18,7 @@ class Spindle < Formula
     libexec.install "engine.tar.gz", "Spindle.app", "extension"
     runtime = File.read("spindle-runtime")
       .gsub("@LIBEXEC@", "\"#{opt_libexec}\"")
-      .gsub("@BUILD@", "0.2.3-a025b36dae")
+      .gsub("@BUILD@", "0.2.4-4c45295651")
     (libexec/"spindle-runtime").write runtime
     chmod 0755, libexec/"spindle-runtime"
     bin.install_symlink libexec/"spindle-runtime" => "spindle"
